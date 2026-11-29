@@ -1,0 +1,7 @@
+# Local CI (~/github/tools/local-ci). No workflow; the GUI needs a camera: compile and shell-script syntax.
+[ci]
+python = "python3"
+test = [
+  "python -m compileall -q -x '(^|/)\\.venv' .",
+  "for f in *.sh; do bash -n \"$f\" || exit 1; done",
+]
